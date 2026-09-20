@@ -1,8 +1,11 @@
-package com.sparta.msa.lesson.domain.entitiy;
+package com.sparta.msa.lesson.domain.category.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import java.util.List;
 import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.experimental.FieldDefaults;

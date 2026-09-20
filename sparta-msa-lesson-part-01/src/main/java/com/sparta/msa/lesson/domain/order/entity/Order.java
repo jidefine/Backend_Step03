@@ -76,7 +76,7 @@ public class Order {
       BigDecimal totalPrice,
       OrderStatus status
   ) {
-    this.userId = user;
+    this.user = user;
     this.totalPrice = totalPrice;
     this.status = status;
   }

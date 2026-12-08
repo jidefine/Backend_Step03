@@ -1,0 +1,10 @@
+## Elasticsearch 설정 (컨테이너의 /usr/share/elasticsearch/config/elasticsearch.yml 로 마운트)
+## https://www.elastic.co/guide/en/elasticsearch/reference/8.13/settings.html
+
+cluster.name: "docker-cluster"
+network.host: 0.0.0.0              # 컨테이너 밖(다른 컨테이너, 호스트)에서 접속 허용
+discovery.type: single-node        # 노드 1개짜리 클러스터
+
+## 보안 (실습용으로 끔 → http://localhost:9200 에 인증 없이 접속)
+## 운영 환경에서는 반드시 true 로 두고 비밀번호와 TLS 를 설정한다.
+xpack.security.enabled: false

@@ -1,0 +1,73 @@
+# OpenTelemetry Collector 설정
+# 데이터 흐름: receivers(받기) -> processors(가공) -> exporters(내보내기)
+# 각 컴포넌트는 정의만 해서는 동작하지 않고, 맨 아래 service.pipelines 에 등록해야 켜진다.
+
+receivers:
+  # 애플리케이션이 OTLP 로 Push 하는 메트릭을 받는다
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318      # Micrometer OTLP Registry 는 HTTP(/v1/metrics) 로 보낸다
+
+processors:
+  # Collector 가 메모리를 너무 많이 쓰면 데이터를 거부해 OOM 으로 죽는 것을 막는다. 항상 첫 번째에 둔다
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 256
+    spike_limit_mib: 64
+
+  # 모든 메트릭에 공통 리소스 속성을 붙인다 (서비스 코드를 고치지 않고 Collector 에서 라벨 추가)
+  resource:
+    attributes:
+      - key: collector.name
+        value: otel-collector
+        action: upsert
+
+  # 여러 건을 모아 한 번에 내보내 네트워크 호출 수를 줄인다. 보통 마지막에 둔다
+  batch:
+    send_batch_size: 1024
+    timeout: 5s
+
+exporters:
+  # Prometheus 가 Pull 해 갈 수 있도록 :8889/metrics 에 Prometheus 텍스트 형식으로 노출한다
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    # OTLP 이름을 Prometheus 규칙으로 바꾼다: 점(.) -> 밑줄(_), Counter 에 _total, 단위 접미사(_seconds 등) 추가
+    translation_strategy: UnderscoreEscapingWithSuffixes
+    # 리소스 속성 중 일부를 모든 메트릭의 라벨로 붙인다.
+    # service.name / service.instance.id 는 이미 job / instance 라벨로 바뀌므로 넣지 않는다.
+    # (0.162 기준 resource_to_telemetry_conversion 은 deprecated, 이 옵션이 대체한다)
+    resource_constant_labels:
+      included: ["deployment.environment", "collector.name"]
+    # 값이 비어 있는 otel_scope_name / otel_scope_version 같은 라벨을 붙이지 않는다
+    without_scope_info: true
+    # Push 가 끊긴 서비스의 시계열을 1분 뒤 노출 목록에서 지운다 (기본값 5m, 실습에서 변화를 빨리 보려고 줄임)
+    metric_expiration: 1m
+
+  # 수신한 데이터를 Collector 로그로 출력한다 (학습/디버깅용, 운영에서는 끈다)
+  debug:
+    verbosity: basic
+
+extensions:
+  # http://localhost:13133 으로 Collector 생존 여부를 확인한다
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [prometheus, debug]
+  telemetry:
+    # Collector 자기 자신의 상태 메트릭(수신/전송/거부 건수)을 :8888 에 노출한다
+    metrics:
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 0.0.0.0
+                port: 8888

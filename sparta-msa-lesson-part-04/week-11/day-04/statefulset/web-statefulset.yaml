@@ -1,0 +1,47 @@
+# Headless Service: ClusterIP 없이 Pod 마다 고정 DNS 이름을 만든다
+#   web-0.nginx.default.svc.cluster.local, web-1.nginx..., web-2.nginx...
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+spec:
+  clusterIP: None
+  selector:
+    app: web
+  ports:
+  - port: 80
+    name: http
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: web
+spec:
+  serviceName: nginx              # 위 Headless Service 이름
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.27
+        ports:
+        - containerPort: 80
+          name: http
+        volumeMounts:
+        - name: www
+          mountPath: /usr/share/nginx/html
+  # Pod 마다 PVC 를 자동으로 만든다 (이름: <템플릿명>-<Pod명> = www-web-0, www-web-1, ...)
+  volumeClaimTemplates:
+  - metadata:
+      name: www
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      resources:
+        requests:
+          storage: 100Mi

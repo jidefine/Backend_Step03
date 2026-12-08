@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: elk-app
+
+logging:
+  level:
+    root: INFO
+    com.example.elk: DEBUG
+  file:
+    name: logs/application.log
+  structured:
+    format:
+      file: logstash
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,loggers

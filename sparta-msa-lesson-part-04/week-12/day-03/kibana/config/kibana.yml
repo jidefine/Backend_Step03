@@ -1,0 +1,5 @@
+## Kibana 설정 (컨테이너의 /usr/share/kibana/config/kibana.yml 로 마운트)
+server.name: kibana
+server.host: "0.0.0.0"
+elasticsearch.hosts: [ "http://elasticsearch:9200" ]   # 같은 Docker 네트워크의 서비스 이름으로 접속
+i18n.locale: "ko-KR"                                    # 한국어 UI (영어로 쓰려면 이 줄 삭제)

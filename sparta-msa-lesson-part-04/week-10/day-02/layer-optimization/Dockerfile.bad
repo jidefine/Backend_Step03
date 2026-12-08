@@ -1,0 +1,6 @@
+# 👎 나쁜 예시: RUN 마다 레이어가 3개 생성되고, apt 캐시는 중간 레이어에 그대로 남는다.
+FROM ubuntu:22.04
+RUN apt-get update
+RUN apt-get install -y curl
+# 이전 레이어의 파일은 지워지지 않으므로 의미 없는 행동
+RUN rm -rf /var/lib/apt/lists/*

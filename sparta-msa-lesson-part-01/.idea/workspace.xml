@@ -2,35 +2,7 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="ff7f8405-1d7a-44d3-95da-1091c17360db" name="Changes" comment="Backup Lesson">
-      <change beforePath="$PROJECT_DIR$/.gitattributes" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/.gitattributes" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.jar" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradlew" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/gradlew" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradlew.bat" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/gradlew.bat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/settings.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/LessonApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/LessonApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/domain/category/Service/CartegoryService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/domain/category/Service/CartegoryService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/domain/category/dto/Category.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/domain/category/dto/Category.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/domain/category/entitiy/Category.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/domain/category/entitiy/Category.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/domain/category/repository/CategoryRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/domain/category/repository/CategoryRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/domain/order/entity/Order.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/domain/order/entity/Order.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/domain/order/repository/OrderRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/domain/order/repository/OrderRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/domain/order/service/OrderService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/domain/order/service/OrderService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/domain/user/entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/domain/user/entity/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/domain/user/entity/UserOrder.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/domain/user/entity/UserOrder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/domain/user/repository/UserOrderRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/domain/user/repository/UserOrderRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/domain/user/repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/domain/user/repository/UserRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/domain/user/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/domain/user/service/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/global/config/SwaggerConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/global/config/SwaggerConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/sparta/msa/lesson/global/constants/Constants.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/java/com/sparta/msa/lesson/global/constants/Constants.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/migration/V1__init_table.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/resources/db/migration/V1__init_table.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/migration/V2__create_user.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/resources/db/migration/V2__create_user.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/db/migration/V3__create_order.sql" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/main/resources/db/migration/V3__create_order.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/sparta/msa/lesson/LessonApplicationTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/../sparta-msa-lesson-part-practice01/src/test/java/com/sparta/msa/lesson/LessonApplicationTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -102,7 +74,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1796727990212</updated>
-      <workItem from="1796727994866" duration="2250000" />
+      <workItem from="1796727994866" duration="2579000" />
     </task>
     <option name="localTasksCounter" value="2" />
     <servers />

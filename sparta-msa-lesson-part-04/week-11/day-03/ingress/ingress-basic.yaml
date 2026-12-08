@@ -1,0 +1,38 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: test
+  annotations:
+    # 백엔드로 보내기 전에 요청 경로를 / 로 바꾼다 (redirect 가 아니라 rewrite)
+    # 예: foo.bar.com/foos1 요청은 s1 서비스에 / 로 전달 (nginx 에는 /foos1 페이지가 없기 때문)
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx        # 이 규칙을 처리할 Ingress Controller
+  rules:
+  - host: foo.bar.com
+    http:
+      paths:
+      - path: /foos1             # foo.bar.com/foos1 은 s1:80 으로
+        pathType: Prefix
+        backend:
+          service:
+            name: s1
+            port:
+              number: 80
+      - path: /bars2             # foo.bar.com/bars2 는 s2:80 으로
+        pathType: Prefix
+        backend:
+          service:
+            name: s2
+            port:
+              number: 80
+  - host: bar.foo.com            # bar.foo.com/ 은 s2:80 으로
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: s2
+            port:
+              number: 80

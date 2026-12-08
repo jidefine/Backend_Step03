@@ -1,0 +1,18 @@
+# dev: 개발자 PC 에서 DB 없이 바로 실행 (인메모리 H2)
+app:
+  message: "dev 프로필로 실행 중입니다 (H2 in-memory)"
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:devdb;MODE=MySQL
+    username: sa
+    password:
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    com.sparta.msa: DEBUG

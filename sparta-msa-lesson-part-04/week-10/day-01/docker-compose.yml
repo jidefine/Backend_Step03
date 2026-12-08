@@ -1,0 +1,7 @@
+services:
+  web:                      # 서비스 이름
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+  redis:
+    image: redis:alpine

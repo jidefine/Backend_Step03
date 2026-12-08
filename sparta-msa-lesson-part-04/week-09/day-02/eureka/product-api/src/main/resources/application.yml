@@ -1,0 +1,38 @@
+server:
+  port: ${PORT:8082}
+
+spring:
+  application:
+    name: product-api            # Eureka 에 등록되는 "서비스 이름" → 다른 서비스는 이 이름으로 호출한다
+  datasource:
+    url: jdbc:h2:mem:productdb
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+    registry-fetch-interval-seconds: 5        # 기본 30초 → 실습에서는 변화를 빨리 보기 위해 단축
+  instance:
+    prefer-ip-address: true                   # 컨테이너 호스트명 대신 IP 로 등록
+    instance-id: ${spring.application.name}:${spring.cloud.client.ip-address}:${server.port}   # 인스턴스마다 고유한 ID
+    lease-renewal-interval-in-seconds: 5      # heartbeat 주기 (기본 30초)
+    lease-expiration-duration-in-seconds: 15  # 이 시간 동안 heartbeat 가 없으면 만료 (기본 90초)
+
+product:
+  simulated-latency-ms: ${PRODUCT_SIMULATED_LATENCY_MS:0}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: ${ZIPKIN_URL:http://localhost:9411/api/v2/spans}

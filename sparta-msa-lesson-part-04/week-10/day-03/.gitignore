@@ -1,0 +1,3 @@
+# 실습 스크립트를 실행하면 만들어지는 파일
+docker_data/from-container.txt
+testdb-backup.sql

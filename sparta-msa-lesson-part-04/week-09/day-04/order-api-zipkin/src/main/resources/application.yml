@@ -1,0 +1,51 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: order-api
+  datasource:
+    url: jdbc:mysql://localhost:3308/orderdb
+    username: root
+    password: rootpassword
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+    consumer:
+      group-id: ${spring.application.name}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    template:
+      observation-enabled: true    # 발행 시 Span 생성 + 메시지 헤더에 Trace 정보 주입
+    listener:
+      observation-enabled: true    # 수신 시 헤더에서 Trace 정보를 꺼내 Span 을 이어 붙임
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0             # 실습용: 모든 요청 수집 (운영에서는 0.1 등으로 낮춘다)
+    propagation:
+      type: w3c,b3                 # w3c(traceparent) 표준 + Zipkin 전통 방식(b3) 헤더 모두 지원
+  observations:
+    annotations:
+      enabled: true                # @Observed 활성화
+  zipkin:
+    tracing:
+      # 로컬(bootRun) 실행용 기본값. docker compose 에서는 같은 네트워크의 서비스 이름을 쓰도록
+      # MANAGEMENT_ZIPKIN_TRACING_ENDPOINT=http://zipkin:9411/api/v2/spans 로 덮어쓴다.
+      endpoint: http://localhost:9411/api/v2/spans
+
+# Spring Boot 3.2+ 는 Tracing 이 켜지면 로그에 [traceId-spanId] 를 자동으로 붙인다 (logging.pattern.correlation)
+logging:
+  level:
+    com.ecommerce.order: DEBUG

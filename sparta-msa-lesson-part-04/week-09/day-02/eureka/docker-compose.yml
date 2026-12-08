@@ -1,0 +1,48 @@
+name: msa-eureka
+
+services:
+  eureka-server:
+    build: ./eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - msa-network
+
+  product-api:
+    build: ./product-api
+    # 같은 서비스를 2개 띄운다. 호스트 포트를 열지 않으므로 외부에서는 order-api 를 통해서만 호출된다.
+    deploy:
+      replicas: 2
+    environment:
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+      ZIPKIN_URL: http://zipkin:9411/api/v2/spans
+      PRODUCT_SIMULATED_LATENCY_MS: 0
+    depends_on:
+      - eureka-server
+      - zipkin
+    networks:
+      - msa-network
+
+  order-api:
+    build: ./order-api
+    ports:
+      - "8083:8083"
+    environment:
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+      ZIPKIN_URL: http://zipkin:9411/api/v2/spans
+    depends_on:
+      - eureka-server
+      - zipkin
+    networks:
+      - msa-network
+
+  zipkin:
+    image: openzipkin/zipkin:3.5.1
+    ports:
+      - "9411:9411"
+    networks:
+      - msa-network
+
+networks:
+  msa-network:
+    driver: bridge

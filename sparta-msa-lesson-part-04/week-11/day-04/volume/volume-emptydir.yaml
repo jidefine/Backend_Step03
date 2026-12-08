@@ -1,0 +1,22 @@
+# emptyDir: 같은 Pod 안의 두 컨테이너가 하나의 디렉터리를 공유한다 (사이드카 패턴)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: emptydir-pod
+spec:
+  containers:
+  - name: writer                     # 1초마다 로그 파일에 한 줄씩 기록
+    image: busybox:1.36
+    command: ["/bin/sh", "-c", "while true; do echo \"$(date) writer log\" >> /shared/app.log; sleep 1; done"]
+    volumeMounts:
+    - name: shared-vol
+      mountPath: /shared
+  - name: reader                     # 같은 파일을 실시간으로 읽음
+    image: busybox:1.36
+    command: ["/bin/sh", "-c", "tail -F /shared/app.log"]
+    volumeMounts:
+    - name: shared-vol
+      mountPath: /shared
+  volumes:
+  - name: shared-vol
+    emptyDir: {}                     # 메모리에 두려면 emptyDir: { medium: Memory }

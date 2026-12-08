@@ -1,0 +1,39 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: order-api
+  datasource:
+    url: jdbc:mysql://localhost:3308/orderdb
+    username: root
+    password: rootpassword
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # /actuator/prometheus, /actuator/health, /actuator/info, /actuator/metrics 를 HTTP 로 노출
+        include: prometheus,health,info,metrics
+  endpoint:
+    health:
+      show-details: always       # DB 연결 등 하위 컴포넌트 상태까지 표시
+  observations:
+    annotations:
+      enabled: true              # @Timed, @Counted, @Observed 애노테이션 활성화
+  metrics:
+    tags:
+      # 모든 메트릭에 application="order-api" 라벨을 붙여 서비스별로 구분한다
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        # p95 / p99 계산용 히스토그램 버킷(_bucket) 생성
+        http.server.requests: true
+
+logging:
+  level:
+    com.ecommerce.order: DEBUG

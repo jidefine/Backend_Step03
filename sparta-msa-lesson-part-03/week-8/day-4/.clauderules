@@ -1,0 +1,22 @@
+# .clauderules
+# AI 에이전트가 이 프로젝트의 코드를 작성·수정할 때 반드시 지켜야 하는 보안 규칙
+
+security_rules:
+  secrets:
+    - "비밀번호, API 키, 시크릿 키를 코드나 application.yml에 직접 작성하지 않는다. 반드시 환경 변수(${...})로 주입한다."
+  password:
+    - "비밀번호는 반드시 PasswordEncoder(BCrypt)로 해시하여 저장하며, 평문 저장과 단방향 해시(SHA-256 등) 직접 사용을 금지한다."
+  query:
+    - "쿼리에 사용자 입력을 문자열 연결(+)로 넣지 않는다. 반드시 파라미터 바인딩을 사용하고, ORDER BY 컬럼은 화이트리스트로 검증한다."
+  web:
+    - "CSRF 보호를 비활성화할 때는 세션/쿠키 인증을 사용하지 않는다는 근거를 주석으로 남긴다."
+    - "CORS 허용 Origin에 와일드카드(*)를 사용하지 않으며, allowCredentials(true)와 함께 쓰는 Origin은 명시적으로 나열한다."
+  authorization:
+    - "요청한 사용자는 요청 Body나 경로의 ID가 아니라 @AuthenticationPrincipal(서버가 인증한 정보)에서 가져온다."
+    - "다른 사용자의 리소스를 수정·삭제하는 API는 반드시 소유자 확인을 거친다."
+  endpoint:
+    - "API 명세에 없는 디버그/관리용 엔드포인트를 만들지 않는다."
+  error:
+    - "예외 응답에 ex.getMessage(), 스택 트레이스, SQL 등 내부 정보를 포함하지 않는다."
+  dependency:
+    - "새 의존성을 추가할 때는 Maven Central에 실제로 존재하고 관리되고 있는 라이브러리인지 확인한다."

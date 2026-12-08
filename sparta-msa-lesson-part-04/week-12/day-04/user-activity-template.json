@@ -1,0 +1,57 @@
+{
+  "index_patterns": ["user-activity-*"],
+  "template": {
+    "settings": { "number_of_shards": 1, "number_of_replicas": 0 },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "event_id":       { "type": "keyword" },
+        "event_type":     { "type": "keyword" },
+        "event_version":  { "type": "integer" },
+        "timestamp":      { "type": "date" },
+        "user_id":        { "type": "keyword" },
+        "session_id":     { "type": "keyword" },
+        "platform":       { "type": "keyword" },
+        "device":         { "type": "keyword" },
+        "app_version":    { "type": "keyword" },
+        "ip_address":     { "type": "ip" },
+        "user_agent":     { "type": "keyword", "index": false },
+        "page_url":       { "type": "keyword" },
+        "referrer":       { "type": "keyword" },
+        "geo": {
+          "properties": {
+            "country": { "type": "keyword" },
+            "city":    { "type": "keyword" }
+          }
+        },
+        "product": {
+          "properties": {
+            "id":       { "type": "keyword" },
+            "name":     { "type": "text", "fields": { "keyword": { "type": "keyword" } } },
+            "category": { "type": "keyword" },
+            "price":    { "type": "long" }
+          }
+        },
+        "quantity":       { "type": "integer" },
+        "search_keyword": { "type": "text", "fields": { "keyword": { "type": "keyword" } } },
+        "result_count":   { "type": "integer" },
+        "banner_id":      { "type": "keyword" },
+        "campaign":       { "type": "keyword" },
+        "cart_amount":    { "type": "long" },
+        "item_count":     { "type": "integer" },
+        "order_id":       { "type": "keyword" },
+        "amount":         { "type": "long" },
+        "payment_method": { "type": "keyword" },
+        "items": {
+          "properties": {
+            "product_id": { "type": "keyword" },
+            "quantity":   { "type": "integer" },
+            "price":      { "type": "long" }
+          }
+        },
+        "method":         { "type": "keyword" },
+        "reason":         { "type": "keyword" }
+      }
+    }
+  }
+}

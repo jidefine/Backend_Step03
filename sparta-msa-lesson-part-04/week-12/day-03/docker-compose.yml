@@ -1,0 +1,114 @@
+# 3일차 ELK + Kafka 실습 환경
+#   Elasticsearch 8.13 / Logstash 8.13 / Kibana 8.13 / Kafka 3.9 (KRaft, ZooKeeper 불필요)
+#   Logstash 파이프라인 (logstash/config/pipelines.yml)
+#     applog       : TCP(5001), Kafka(user-activity)   → applog-tcp-*, applog-kafka-*
+#     service-logs : Spring Boot 로그 파일(spring-java-02/logs) → service-logs-*
+# 실행: docker compose up --build -d   (Spring Boot 앱은 호스트에서 ./gradlew bootRun 으로 실행)
+
+services:
+  elasticsearch:
+    build:
+      context: ./elasticsearch/
+    volumes:
+      - type: bind
+        source: ./elasticsearch/config/elasticsearch.yml
+        target: /usr/share/elasticsearch/config/elasticsearch.yml
+        read_only: true
+      - es-data:/usr/share/elasticsearch/data       # Elasticsearch 의 실제 데이터 경로
+    ports:
+      - "9200:9200"     # REST API
+      - "9300:9300"     # 노드 간 통신
+    environment:
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - elk
+
+  logstash:
+    build:
+      context: ./logstash/
+    volumes:
+      - type: bind
+        source: ./logstash/config/logstash.yml
+        target: /usr/share/logstash/config/logstash.yml
+        read_only: true
+      - type: bind
+        source: ./logstash/config/pipelines.yml
+        target: /usr/share/logstash/config/pipelines.yml
+        read_only: true
+      - type: bind
+        source: ./logstash/pipeline
+        target: /usr/share/logstash/pipeline
+        read_only: true
+      # Spring Boot 앱이 쓰는 로그 폴더를 Logstash 컨테이너의 /log 로 공유 (읽기 전용)
+      - type: bind
+        source: ./spring-java-02/logs
+        target: /log
+        read_only: true
+    ports:
+      - "5001:5001/tcp"   # TCP input (JSON lines)
+      - "9600:9600"       # Logstash 모니터링 API
+    environment:
+      LS_JAVA_OPTS: "-Xms256m -Xmx256m"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    networks:
+      - elk
+
+  kibana:
+    build:
+      context: ./kibana/
+    volumes:
+      - type: bind
+        source: ./kibana/config/kibana.yml
+        target: /usr/share/kibana/config/kibana.yml
+        read_only: true
+    ports:
+      - "5601:5601"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    networks:
+      - elk
+
+  kafka:
+    image: apache/kafka:3.9.2
+    ports:
+      - "9092:9092"     # 내 PC(호스트)에서 접속: localhost:9092 (python 프로듀서)
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
+      # PLAINTEXT: 호스트용(localhost:9092) / INTERNAL: 컨테이너용(kafka:29092, Logstash 가 사용)
+      KAFKA_LISTENERS: PLAINTEXT://:9092,INTERNAL://:29092,CONTROLLER://:29093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,INTERNAL://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+    networks:
+      - elk
+
+volumes:
+  es-data:
+
+networks:
+  elk:
+    driver: bridge

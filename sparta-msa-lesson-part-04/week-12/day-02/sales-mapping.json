@@ -1,0 +1,18 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0
+  },
+  "mappings": {
+    "properties": {
+      "date":        { "type": "date" },
+      "product":     { "type": "keyword" },
+      "category":    { "type": "keyword" },
+      "description": { "type": "text" },
+      "price":       { "type": "double" },
+      "quantity":    { "type": "integer" },
+      "customer_id": { "type": "keyword" },
+      "region":      { "type": "keyword" }
+    }
+  }
+}

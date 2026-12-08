@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+  annotations:
+    kubernetes.io/change-cause: "nginx 1.26 최초 배포"   # rollout history 에 표시되는 변경 사유
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1        # 업데이트 중 replicas 보다 최대 1개 더 만들 수 있음 (최대 4개)
+      maxUnavailable: 0  # 업데이트 중에도 준비된(Ready) Pod 가 3개 아래로 내려가지 않게 함
+  selector:
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app
+    spec:
+      containers:
+      - name: my-container
+        image: nginx:1.26
+        ports:
+        - containerPort: 80
+        readinessProbe:          # 통과해야 Service 가 트래픽을 보낸다
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        lifecycle:
+          preStop:               # 종료 전에 5초 기다린다 (그동안 Service 가 이 Pod 를 트래픽 대상에서 뺀다)
+            exec:
+              command: ["sleep", "5"]
+        livenessProbe:           # 실패가 반복되면 kubelet 이 컨테이너를 재시작한다
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 15
+          periodSeconds: 20

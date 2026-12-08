@@ -1,0 +1,16 @@
+# prod: 실제 MySQL 사용. 접속 정보는 이미지에 넣지 않고 실행 시 환경 변수로 주입한다.
+app:
+  message: "prod 프로필로 실행 중입니다 (MySQL)"
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://db:3306/mydb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    root: INFO

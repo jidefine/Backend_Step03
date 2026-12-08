@@ -1,0 +1,14 @@
+{"index":{"_id":"e1"}}
+{"event_id":"e1","event_type":"view_product","event_version":1,"timestamp":"2025-03-03T10:00:00Z","user_id":"user_001","session_id":"s1","device":"mobile","product":{"id":"12345","name":"Wireless Mouse","category":"electronics","price":35000}}
+{"index":{"_id":"e2"}}
+{"event_id":"e2","event_type":"add_to_cart","event_version":1,"timestamp":"2025-03-03T10:01:00Z","user_id":"user_001","session_id":"s1","device":"mobile","product":{"id":"12345","name":"Wireless Mouse","category":"electronics","price":35000},"quantity":2}
+{"index":{"_id":"e3"}}
+{"event_id":"e3","event_type":"begin_checkout","event_version":1,"timestamp":"2025-03-03T10:02:00Z","user_id":"user_001","session_id":"s1","device":"mobile"}
+{"index":{"_id":"e4"}}
+{"event_id":"e4","event_type":"purchase","event_version":1,"timestamp":"2025-03-03T10:03:00Z","user_id":"user_001","session_id":"s1","device":"mobile","order_id":"order_001","amount":70000}
+{"index":{"_id":"e5"}}
+{"event_id":"e5","event_type":"view_product","event_version":1,"timestamp":"2025-03-03T11:00:00Z","user_id":"user_002","session_id":"s2","device":"desktop","product":{"id":"20001","name":"Keyboard","category":"electronics","price":89000}}
+{"index":{"_id":"e6"}}
+{"event_id":"e6","event_type":"add_to_cart","event_version":1,"timestamp":"2025-03-03T11:02:00Z","user_id":"user_002","session_id":"s2","device":"desktop","product":{"id":"20001","name":"Keyboard","category":"electronics","price":89000},"quantity":1}
+{"index":{"_id":"e7"}}
+{"event_id":"e7","event_type":"view_product","event_version":1,"timestamp":"2025-03-03T12:00:00Z","user_id":"user_003","session_id":"s3","device":"mobile","product":{"id":"12345","name":"Wireless Mouse","category":"electronics","price":35000}}

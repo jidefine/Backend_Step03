@@ -1,0 +1,15 @@
+# 교안 2일차 "레이어가 만들어지는 방식": 명령마다 레이어가 어떻게 쌓이는지 docker history 로 확인한다.
+
+# 1. 베이스 이미지 레이어
+FROM ubuntu:22.04
+
+# 2. 새로운 레이어 생성 (라이브러리 설치)
+RUN apt-get update && apt-get install -y python3
+
+# 3. 또 다른 레이어 생성 (파일 복사)
+COPY ./app /app
+
+# 4. 마지막 레이어 생성 (작업 디렉토리 설정)
+WORKDIR /app
+
+CMD ["python3", "hello.py"]

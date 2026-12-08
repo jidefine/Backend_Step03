@@ -1,0 +1,6 @@
+## 파이프라인 2개를 따로 실행한다 (컨테이너의 /usr/share/logstash/config/pipelines.yml 로 마운트)
+##   한 파이프라인에 conf 를 여러 개 넣으면 모든 이벤트가 모든 output 으로 가므로 분리한다
+- pipeline.id: applog                 # TCP·Kafka 파이프라인 (applog.conf) : TCP(5001), Kafka(user-activity) → applog-tcp-*, applog-kafka-*
+  path.config: "/usr/share/logstash/pipeline/applog.conf"
+- pipeline.id: service-logs           # Logstash file input : Spring Boot 로그 파일(/log/*.log) → service-logs-*
+  path.config: "/usr/share/logstash/pipeline/logstash.conf"

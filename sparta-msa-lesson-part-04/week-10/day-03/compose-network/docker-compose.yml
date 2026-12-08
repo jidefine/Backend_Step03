@@ -1,0 +1,22 @@
+# 교안 3일차 "Compose와 네트워크": networks 로 서비스를 나눠 격리한다.
+#   web : frontend 에만 연결 → db 에 접근할 수 없다
+#   app : frontend, backend 모두 연결 → web 과 db 모두 접근 가능
+#   db  : backend 에만 연결
+services:
+  web:
+    image: busybox
+    command: sleep infinity
+    networks: [frontend]
+
+  app:
+    image: busybox
+    command: sleep infinity
+    networks: [frontend, backend]   # 두 네트워크 모두 연결
+
+  db:
+    image: redis:alpine
+    networks: [backend]             # backend 에만 연결, frontend 쪽에서는 접근 불가
+
+networks:
+  frontend:
+  backend:

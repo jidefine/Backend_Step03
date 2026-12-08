@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: s2-echo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: s2-echo
+  template:
+    metadata:
+      labels:
+        app: s2-echo
+    spec:
+      containers:
+      - name: echo
+        image: hashicorp/http-echo:1.0
+        args:
+        - "-text=Hello from s2"     # 응답할 문구
+        - "-listen=:5678"           # 컨테이너가 듣는 포트
+        ports:
+        - containerPort: 5678
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: s2
+spec:
+  selector:
+    app: s2-echo
+  ports:
+  - port: 80                        # Ingress 가 호출하는 포트
+    targetPort: 5678                # 컨테이너 포트

@@ -1,0 +1,4 @@
+# 모니터링 스크립트를 실행하면 만들어지는 기록 / 백업 파일
+container_logs.txt
+disk_usage_log.txt
+*_logs_*.txt

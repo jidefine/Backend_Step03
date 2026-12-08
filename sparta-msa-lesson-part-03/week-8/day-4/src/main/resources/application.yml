@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: msa-example
+
+  # 데이터베이스 연결 설정
+  datasource:
+    # 접속 계정은 환경 변수로만 주입한다. 비밀 값에 기본값을 두면 하드코딩과 같으므로,
+    # 환경 변수가 없으면 애플리케이션이 실행되지 않는 것이 정상이다.
+    url: ${DB_URL:jdbc:mysql://localhost:3306/sparta?useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # JPA 및 Hibernate 설정
+  jpa:
+    hibernate:
+      # ddl-auto: 애플리케이션 실행 시 스키마(테이블) 처리 전략
+      # none: 아무 작업도 하지 않음 (운영 환경 추천)
+      # create: 기존 테이블 삭제 후 다시 생성
+      # update: 변경된 부분만 반영
+      ddl-auto: update
+    properties:
+      hibernate:
+        # MySQL 8 버전에 맞는 Dialect(방언) 설정
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        highlight_sql: true
+
+  flyway:
+    enabled: true # Flyway 활성화
+    # 마이그레이션 파일 위치 지정 (기본값)
+    locations: classpath:db/migration
+
+# 로깅 레벨 설정
+logging:
+  level:
+    # Hibernate가 실행하는 SQL 쿼리를 DEBUG 레벨로 로그에 출력
+    org.hibernate.SQL: DEBUG
+
+# 내장 웹 서버 설정
+server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        same-site: lax   # 다른 사이트에서 시작된 POST 요청에는 세션 쿠키를 보내지 않음 (CSRF 완화)
+        http-only: true  # 자바스크립트에서 세션 쿠키를 읽지 못하게 함
+  error:
+    include-stacktrace: never
+    include-message: never
+
+# CORS 허용 출처 (환경마다 다르므로 환경 변수로 덮어쓴다)
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+
+# Actuator는 헬스 체크용 엔드포인트만 노출한다 (heapdump, env 등은 메모리 속 비밀값까지 노출됨)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+springdoc:
+  swagger-ui:
+    enabled: true

@@ -1,0 +1,10 @@
+# 모든 프로필에 공통으로 적용되는 설정
+spring:
+  application:
+    name: ExamplePart4
+  profiles:
+    default: dev                 # 프로필을 지정하지 않으면 dev 로 실행
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false

@@ -1,0 +1,23 @@
+{
+  "event_id": "a1b2c3d4-5678-9012-3456-abcdef123456",
+  "event_type": "add_to_cart",
+  "event_version": 1,
+  "timestamp": "2025-03-03T10:15:30Z",
+  "user_id": "user_001",
+  "session_id": "session_5678",
+  "platform": "app",
+  "device": "mobile",
+  "app_version": "3.12.0",
+  "geo": { "country": "KR", "city": "Seoul" },
+  "ip_address": "203.0.113.10",
+  "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)",
+  "page_url": "/product/12345",
+  "referrer": "/search?q=mouse",
+  "product": {
+    "id": "12345",
+    "name": "Wireless Mouse",
+    "category": "electronics",
+    "price": 35000
+  },
+  "quantity": 1
+}

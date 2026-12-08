@@ -1,0 +1,40 @@
+# (참고용) 클러스터 안에 NFS 서버를 띄우는 예제
+# - arisu1000/nfs-server 이미지는 amd64 전용이라 Apple Silicon(arm64) minikube 에서는 실행되지 않는다.
+# - NFS 서버는 노드 커널의 nfsd 모듈이 필요해, minikube docker 드라이버에서는 동작하지 않을 수 있다.
+# 실무에서는 클러스터 밖의 NFS 서버(NAS, AWS EFS 등)를 volume-nfs-pv.yaml 처럼 PV 로 연결한다.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nfs-server
+  labels:
+    app: nfs-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nfs-server
+  template:
+    metadata:
+      labels:
+        app: nfs-server
+    spec:
+      containers:
+      - name: nfs-server
+        image: arisu1000/nfs-server:latest
+        ports:
+        - name: nfs
+          containerPort: 2049
+        - name: mountd
+          containerPort: 20048
+        - name: rpcbind
+          containerPort: 111
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - mountPath: /exports
+          name: hostpath-vol
+      volumes:
+      - name: hostpath-vol
+        hostPath:
+          path: /data/nfs-exports        # minikube 노드 안의 경로
+          type: DirectoryOrCreate

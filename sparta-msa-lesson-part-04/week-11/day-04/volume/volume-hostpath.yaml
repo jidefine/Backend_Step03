@@ -1,0 +1,19 @@
+# hostPath: Pod 가 실행 중인 "노드"의 디렉터리를 마운트한다
+# minikube 에서는 내 PC(macOS/Windows)가 아니라 minikube 노드(VM 또는 컨테이너) 안의 경로이다
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hostpath-pod
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["/bin/sh", "-c", "echo \"written by $(hostname) at $(date)\" >> /test-volume/hostpath.log && sleep 3600"]
+    volumeMounts:
+    - mountPath: /test-volume
+      name: hostpath-vol
+  volumes:
+  - name: hostpath-vol
+    hostPath:
+      path: /data/hostpath-demo      # minikube 노드 안의 경로 (minikube ssh 로 확인)
+      type: DirectoryOrCreate        # 없으면 만든다 (Directory 는 이미 있어야 함)

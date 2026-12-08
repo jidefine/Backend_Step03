@@ -1,0 +1,9 @@
+# 빌드 컨텍스트에서 제외할 파일 (build/libs 의 jar 는 이미지에 들어가야 하므로 제외하지 않는다)
+.git
+.gradle
+.idea
+*.iml
+.vscode
+src/test
+*.log
+.env

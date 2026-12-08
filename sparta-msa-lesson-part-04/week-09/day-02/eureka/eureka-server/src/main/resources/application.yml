@@ -1,0 +1,16 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  client:
+    register-with-eureka: false   # 서버 자신은 레지스트리에 등록하지 않는다
+    fetch-registry: false         # 다른 Eureka 서버에서 목록을 받아오지 않는다 (단일 서버 구성)
+  server:
+    # 자기 보호 모드: heartbeat 가 한꺼번에 끊기면 "네트워크 문제"로 보고 인스턴스를 지우지 않는다.
+    # 실습에서는 컨테이너를 내렸을 때 바로 목록에서 빠지는 것을 보기 위해 끈다. (운영에서는 켜 둔다)
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 5000

@@ -1,0 +1,33 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node          # 노드 1개짜리 클러스터 (실습용)
+      - xpack.security.enabled=false        # 실습 편의를 위해 인증/HTTPS 끔 (운영에서는 반드시 켠다)
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"    # JVM 힙 크기
+    ports:
+      - "9200:9200"                         # REST API
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.13.0
+    container_name: kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      elasticsearch:
+        condition: service_healthy          # Elasticsearch 가 응답할 때까지 기다린 뒤 시작
+
+volumes:
+  esdata:
+    driver: local

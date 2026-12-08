@@ -1,0 +1,45 @@
+# Order 서비스 단독 실행용 (order-api + orderdb)
+# Kafka 는 세 서비스가 함께 쓰는 메시지 브로커이므로 상위 폴더(week-09/day-01)에서 먼저 띄운다.
+#   cd week-09/day-01 && docker compose up -d kafka
+#   cd mas-order-api  && docker compose up --build -d
+name: msa-order-api
+
+services:
+  order-db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: orderdb
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_ROOT_HOST: "%"
+    ports:
+      - "3308:3306"
+    volumes:
+      - order-db-data:/var/lib/mysql
+    networks:
+      - ecommerce-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      retries: 5
+      start_period: 20s
+
+  order-api:
+    build: .
+    ports:
+      - "8083:8083"
+    depends_on:
+      order-db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://order-db:3306/orderdb
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    networks:
+      - ecommerce-network
+
+networks:
+  ecommerce-network:
+    external: true
+    name: msa-ecommerce-network   # 상위 docker-compose.yml 이 만든 네트워크 (Kafka 가 있는 곳)
+
+volumes:
+  order-db-data:

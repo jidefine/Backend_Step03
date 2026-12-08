@@ -1,0 +1,5 @@
+elasticsearch/data/
+.idea/
+python/.venv/
+spring-java-02/logs/*.log
+spring-java-02/logs/*.gz

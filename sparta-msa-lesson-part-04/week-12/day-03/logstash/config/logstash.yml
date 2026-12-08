@@ -1,0 +1,3 @@
+## Logstash 설정 (컨테이너의 /usr/share/logstash/config/logstash.yml 로 마운트)
+http.host: "0.0.0.0"                   # 모니터링 API (http://localhost:9600)
+xpack.monitoring.enabled: false        # Elasticsearch 보안을 끈 실습 환경에서는 레거시 모니터링을 사용하지 않음

@@ -1,0 +1,24 @@
+apiVersion: apps/v1          # Deployment 가 속한 API 그룹/버전
+kind: Deployment
+
+metadata:
+  name: nginx-app            # Deployment 이름
+  labels:
+    app: nginx-app           # Deployment 자체의 라벨
+
+spec:
+  replicas: 1                # 유지할 Pod 개수
+  selector:
+    matchLabels:
+      app: nginx-app         # 이 라벨을 가진 Pod 를 관리
+
+  template:                  # 만들 Pod 의 설계도
+    metadata:
+      labels:
+        app: nginx-app       # selector 와 반드시 일치
+    spec:
+      containers:
+      - name: nginx-app
+        image: nginx
+        ports:
+        - containerPort: 80  # 컨테이너가 사용하는 포트 (문서화 목적)

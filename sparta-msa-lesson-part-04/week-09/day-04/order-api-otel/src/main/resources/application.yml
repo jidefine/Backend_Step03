@@ -1,0 +1,57 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: order-api
+  datasource:
+    url: jdbc:mysql://localhost:3308/orderdb
+    username: root
+    password: rootpassword
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Push 방식이므로 /actuator/prometheus 는 노출하지 않는다
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always       # DB 연결 등 하위 컴포넌트 상태까지 표시
+  observations:
+    annotations:
+      enabled: true              # @Timed, @Counted, @Observed 애노테이션 활성화
+  metrics:
+    tags:
+      # 모든 메트릭에 application="order-api" 라벨을 붙여 서비스별로 구분한다
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        # p95 / p99 계산용 히스토그램 버킷 생성 (Collector 를 거쳐 Prometheus 의 _bucket 이 된다)
+        http.server.requests: true
+  otlp:
+    metrics:
+      export:
+        # OTel Collector 의 OTLP/HTTP 수신 주소. 컨테이너에서는 MANAGEMENT_OTLP_METRICS_EXPORT_URL 로 덮어쓴다
+        url: http://localhost:4318/v1/metrics
+        # Push 주기 (Pull 방식의 scrape_interval 에 해당)
+        step: 5s
+        # 기본값은 milliseconds. seconds 로 맞춰야 Prometheus 이름이 *_seconds_* 가 되어 대시보드 PromQL 과 맞는다
+        base-time-unit: seconds
+  opentelemetry:
+    # OTel 리소스 속성: "이 데이터를 보낸 주체"에 대한 정보. 메트릭(과 트레이스)에 공통으로 붙는다
+    # 키에 점(.)이 있으므로 반드시 "[...]" 로 감싼다 (감싸지 않으면 Spring 이 점을 지워 다른 키가 된다)
+    #   service.name        -> Prometheus job 라벨 (생략하면 spring.application.name)
+    #   service.instance.id -> Prometheus instance 라벨 (컨테이너 안에서는 HOSTNAME = 컨테이너 ID)
+    resource-attributes:
+      "[service.name]": ${spring.application.name}
+      "[service.instance.id]": ${HOSTNAME:local}
+      "[deployment.environment]": local
+
+logging:
+  level:
+    com.ecommerce.order: DEBUG

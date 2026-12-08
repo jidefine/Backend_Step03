@@ -1,0 +1,5 @@
+# 👍 좋은 예시: 1개의 레이어만 생성되며, 불필요한 파일이 최종 이미지에 포함되지 않는다.
+FROM ubuntu:22.04
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends curl && \
+    rm -rf /var/lib/apt/lists/*
